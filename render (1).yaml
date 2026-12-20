@@ -1,0 +1,18 @@
+# Optional: lets you create the service with Render's "Blueprint" (New > Blueprint).
+# You can also create it by hand (see README.txt). Either way works.
+services:
+  - type: web
+    name: fme-class
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: TEACHER_PASSWORD
+        sync: false          # you type it in the Render dashboard
+      - key: PIN_SECRET
+        generateValue: true  # Render makes a long random secret. Never change it later.
+      - key: GITHUB_TOKEN
+        sync: false          # token that lets the server save PINs (README, step 3)
+      - key: GITHUB_REPO
+        sync: false          # example: yourname/fme-data   (a SEPARATE private repo)
